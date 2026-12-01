@@ -92,7 +92,7 @@ class App(ctk.CTk):
         self.log_box.see('end')
         self.log_box.configure(state='disabled')
 
-    def self.build_playlist_menu():
+    def build_playlist_menu(self):
         return [
             {'label': "1080p (all playlist)", 'selector': "bestvideo[height<=1080]+bestaudio/best"},
             {'label': "720p (all playlist)", 'selector': "bestvideo[height<=720]+bestaudio/best"},
@@ -237,11 +237,11 @@ class App(ctk.CTk):
             bar.set(task['progress'])
             bar.pack(side='right', padx=5)
 
-        def make_remove(idx):
-            def remove():
-                del self.queue[idx]
-                self.refresh_queue_view()
-            return remove
+            def make_remove(idx):
+                def remove():
+                    del self.queue[idx]
+                    self.refresh_queue_view()
+                return remove
 
         ctk.CTkButton(row, text='x', width=30, command=make_remove(i - 1)).pack(side='right', padx=5)
         
@@ -267,9 +267,9 @@ class App(ctk.CTk):
                         if total:
                             t['progress'] = d.get('downloaded_bytes', 0) / total
                             self.refresh_queue_view()
-                        elif d['status'] == 'finished':
-                            t['progress'] = 1
-                            self.refresh_queue_view()
+                    elif d['status'] == 'finished':
+                        t['progress'] = 1
+                        self.refresh_queue_view()
 
                 try:
                     download(
