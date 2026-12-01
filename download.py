@@ -37,6 +37,11 @@ def download(url, selector, folder, container, progress_hook=None, subtitles=Fal
         'format': selector,
         'outtmpl': f"{folder}/%(title)s.%(ext)s",
         "merge_output_format": container,
+        "socket_timeout": 60,
+        'retries': 20,
+        "fragment_retries": 20,
+        "extractor_retries": 5,
+        "concurrent_fragment_download": 4,
     }
     if progress_hook:
         opts['progress_hooks'] = [progress_hook]
