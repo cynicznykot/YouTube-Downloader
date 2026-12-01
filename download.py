@@ -16,7 +16,7 @@ def build_menu(info):
             h = f.get('height')
             if h and h not in seen:
                 seen.add(h)
-                size = f.get('filesize') or f.get('filsize_approx')
+                size = f.get('filesize') or f.get('filesize_approx')
                 size_str = format_size(size)
                 menu.append({
                     'label': f"{h}p  (video only, will be merged with the audio)",
@@ -41,7 +41,6 @@ def download(url, selector, folder, container, progress_hook=None, subtitles=Fal
         'retries': 20,
         "fragment_retries": 20,
         "extractor_retries": 5,
-        "concurrent_fragment_download": 4,
     }
     if progress_hook:
         opts['progress_hooks'] = [progress_hook]
