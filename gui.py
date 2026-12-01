@@ -21,11 +21,12 @@ class App(ctk.CTk):
         self.config_path = "config.json"
         self.settings = {'folder': '.', 'container': 'mp4'}
         if os.path.exists(self.config_path):
-            with open(self.config_path, encoding='utf=8') as f:
+            with open(self.config_path, encoding='utf-8') as f:
                 self.settings.update(json.load(f))
         self.folder = self.settings['folder']
 
         self.menu = []
+        self.queue = []
         self.info = None
         self.is_playlist = False
         self.folder = "."
@@ -51,9 +52,9 @@ class App(ctk.CTk):
         self.subtitles_check.pack(padx=20, pady=5, fill='x')
 
         self.folder_label = ctk.CTkLabel(self, text=f"Folder: {self.folder}")
+        self.folder_label.pack(padx=20, pady=5, fill='x')
         self.folder_btn = ctk.CTkButton(self, text="Select a folder", command=self.on_choose_folder)
         self.folder_btn.pack(padx=20, pady=5, fill='x')
-        self.folder_btn = ctk.CTkLabel(self, text="Folder: current")
 
         self.download_btn = ctk.CTkButton(self, text="Download", command=self.on_download, state='disabled')
         self.download_btn.pack(padx=20, pady=5, fill='x')
@@ -85,21 +86,13 @@ class App(ctk.CTk):
 
         self.protocol("WM_DELETE_WINDOW", self.on_close)
 
-        self.config_path = "config.json"
-        self.config = {'folder': '.', 'container': 'mp4'}
-        if os.path.exists(self.config_path):
-            with open(self.config_path, encoding='utf-8') as f:
-                self.config.update(json.load(f))
-        self.folder = self.config['folder']
-
-
     def log(self, text):
         self.log_box.configure(state='normal')
         self.log_box.insert('end', text + '\n')
         self.log_box.see('end')
         self.log_box.configure(state='disabled')
 
-    def build_playlist_menu():
+    def self.build_playlist_menu():
         return [
             {'label': "1080p (all playlist)", 'selector': "bestvideo[height<=1080]+bestaudio/best"},
             {'label': "720p (all playlist)", 'selector': "bestvideo[height<=720]+bestaudio/best"},
@@ -268,7 +261,7 @@ class App(ctk.CTk):
                 self.refresh_queue_view()
                 self.log(f"Downloading: {task['url']}")
 
-                def hood(d, t=task):
+                def hook(d, t=task):
                     if d['status'] == 'downloading':
                         total = d.get('total_bytes') or d.get('total_bytes_estimate')
                         if total:
